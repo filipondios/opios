@@ -52,6 +52,8 @@ describe("release de Android (7.1–7.3)", () => {
         expect(aviso).toContain("getInfo()");
         expect(aviso).toContain("CLAVE_DIA");
         expect(aviso).toContain("orígenes desconocidos");
+        expect(aviso).toContain("if (!plugins?.App?.getInfo) return;");
+        expect(aviso).not.toContain("__opiosVersion");
         expect(leer("src/views/layout.js")).toContain("/js/actualizaciones.js");
 
         const plugin = leer("android/app/src/main/java/es/opios/app/InstaladorApk.kt");
@@ -72,8 +74,5 @@ describe("release de Android (7.1–7.3)", () => {
         expect(JSON.parse(leer("package.json")).scripts.migrar).toContain("migrar-bancos.js");
         expect(leer("Dockerfile")).toContain("OPIOS_DATOS=/data");
         expect(leer("docker-compose.yml")).toContain("OPIOS_DATOS: /data");
-        expect(leer("src/config-servidor.js")).toContain("OPIOS_AVISO_VERSION");
-        expect(leer("src/web.js")).toContain("__opiosVersion");
-        expect(leer("public/js/actualizaciones.js")).toContain("globalThis.__opiosVersion");
     });
 });

@@ -72,7 +72,6 @@ Las variables principales son:
 | `HOST`                    | `127.0.0.1`              | Interfaz en la que escuchar                                                                                  |
 | `AUTH_USER` + `AUTH_PASS` | -                        | Autenticación básica HTTP cuando se definen ambas                                                            |
 | `ALLOWED_HOSTS`           | solo loopback            | Valores de `Host` adicionales que aceptar, separados por comas (`localhost` y `127.0.0.1` siempre funcionan) |
-| `OPIOS_AVISO_VERSION`     | `1`                      | Aviso de versión nueva en la cabecera; `0` lo desactiva                                                      |
 
 Los límites diarios (15 preguntas nuevas al día, el freno de repasos atrasados) y el factor que acorta los intervalos según se acerca el examen son constantes de `src/config.js` (`CUPO_NUEVAS`, `FRENO_ATRASO`, `FACTOR_EXAMEN`).
 
