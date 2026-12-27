@@ -8,7 +8,7 @@
 .bloque-sel-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:5px}
 .bloque-sel-head h3{font:500 17px/1.2 var(--f-read);margin:0}
 .temas-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:6px}
-.tema-check{display:flex;gap:8px;align-items:center;font-size:13px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;min-width:0}
+.tema-check{display:flex;gap:8px;align-items:center;font-size:13px;padding:7px 9px;border:1px solid var(--line);border-radius:0;background:var(--surface);cursor:pointer;min-width:0}
 .tema-check:hover{border-color:var(--text-2)}
 .tema-check input{accent-color:var(--text);flex:none}
 .tema-check-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -19,12 +19,12 @@
 .perfiles .btn{border-color:var(--control)}
 .exam-config .field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--text-2)}
 .exam-config input,.exam-config select{
-  font:400 16px var(--f-ui);padding:8px 10px;border:1px solid var(--line);border-radius:6px;
+  font:400 16px var(--f-ui);padding:8px 10px;border:1px solid var(--line);border-radius:0;
   background:var(--surface);color:var(--text);min-width:0;
 }
 
 .exam-bar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;position:sticky;top:0;z-index:15;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
-.timer{font:600 20px/1 var(--f-mono);letter-spacing:.04em;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.timer{font:600 20px/1 var(--f-mono);letter-spacing:.04em;padding:6px 10px;border:1px solid var(--line);border-radius:0;background:var(--surface)}
 .timer[data-low="true"]{color:var(--bad);border-color:var(--bad)}
 .exam-progress{font:500 12px var(--f-mono);color:var(--text-2)}
 
@@ -57,7 +57,7 @@
 .review-body{margin-top:10px;display:flex;flex-direction:column;gap:8px}
 .review-meta{font:500 11px var(--f-mono);color:var(--text-2)}
 .review-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.review-opt{padding:6px 9px;border-radius:6px;font-size:14px;line-height:1.4}
+.review-opt{padding:6px 9px;border-radius:0;font-size:14px;line-height:1.4}
 .review-opt.ok{background:var(--ok-soft);color:var(--ok)}
 .review-opt.bad{background:var(--bad-soft);color:var(--bad)}
 .review-tag{font:600 10px var(--f-mono);text-transform:uppercase;letter-spacing:.05em}
@@ -65,11 +65,11 @@
 /* Resultado */
 .resultado-cabecera{display:flex;align-items:center;gap:var(--sp-5);flex-wrap:wrap}
 .res-anillo{
-  --nota:0;flex:none;width:132px;height:132px;border-radius:50%;position:relative;display:grid;place-items:center;
+  --nota:0;flex:none;width:132px;height:132px;border-radius:0;position:relative;display:grid;place-items:center;
   background:conic-gradient(var(--text) calc(var(--nota) * 1%), var(--line) 0);
   font:600 30px var(--f-ui);font-variant-numeric:tabular-nums;isolation:isolate;
 }
-.res-anillo::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface);z-index:-1}
+.res-anillo::before{content:"";position:absolute;inset:9px;border-radius:0;background:var(--surface);z-index:-1}
 .res-nota{font:500 clamp(26px,4vw,36px)/1.1 var(--f-read);font-variant-numeric:tabular-nums}
 .resultado-texto{min-width:0;display:flex;flex-direction:column;gap:4px}
 #res-kpis.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}

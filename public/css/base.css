@@ -15,8 +15,8 @@
   --text:#18181B; --text-2:#52525B; --text-3:#717171;
   --accent:#3349D3; --accent-ink:#FFFFFF; --accent-soft:#E9ECFB;
   --ok:#1B7748; --ok-soft:#DCF0E4; --bad:#B02A22; --bad-soft:#F8E0DE; --on-sem:#FFFFFF;
-  /* Forma */
-  --r-card:14px; --r-control:8px; --r-pill:999px;
+  /* Forma: bordes rectangulares */
+  --r-card:0; --r-control:0; --r-pill:0;
   --shadow-1:0 1px 2px rgb(0 0 0 / .04), 0 1px 3px rgb(0 0 0 / .05);
   --shadow-2:0 8px 24px rgb(0 0 0 / .08);
   /* Espaciado (escala de 4/8) */
@@ -103,7 +103,7 @@ a{color:inherit}
 .top-nav a:hover{color:var(--text);background:var(--hover)}
 .top-nav a[aria-current="page"]{color:var(--text);background:var(--accent-soft)}
 .top-nav a[aria-current="page"]::after{
-  content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:2px;background:var(--text);
+  content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:0;background:var(--text);
 }
 .theme{
   width:36px;height:36px;justify-content:center;padding:0;
@@ -113,7 +113,7 @@ html[data-theme="dark"] #tema-icono-luna{display:none}
 html:not([data-theme="dark"]) #tema-icono-sol{display:none}
 #tema-texto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .status{font:500 12px var(--f-ui);color:var(--text-2);display:flex;align-items:center;gap:var(--sp-1);min-width:0}
-.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--control);flex:none}
+.status::before{content:"";width:7px;height:7px;border-radius:0;background:var(--control);flex:none}
 .status[data-state="ok"]::before{background:var(--ok)}
 .status[data-state="busy"]::before{background:var(--text-2)}
 .status[data-state="warn"]{color:var(--bad)}
@@ -149,10 +149,10 @@ input[type=text],input[type=search],input[type=number],input[type=date],textarea
 input[type=date]{font:500 13px var(--f-mono)}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--text);outline-offset:0;border-color:var(--text)}
 textarea{resize:vertical;line-height:1.5}
-kbd{font:500 11px var(--f-mono);padding:1px 6px;border:1px solid currentColor;border-radius:4px;opacity:.8;background:transparent}
+kbd{font:500 11px var(--f-mono);padding:1px 6px;border:1px solid currentColor;border-radius:0;opacity:.8;background:transparent}
 .legend{display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:12px;color:var(--text-2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--line)}
+.legend i{width:10px;height:10px;border-radius:0;display:inline-block;background:var(--line)}
 
 /* --- Superficies y piezas comunes --- */
 .card{
@@ -183,10 +183,10 @@ kbd{font:500 11px var(--f-mono);padding:1px 6px;border:1px solid currentColor;bo
   transition:border-color var(--dur-fast),background var(--dur-fast);position:relative;
 }
 .chip:hover{border-color:var(--control)}
-.chip[aria-checked="true"]{border-color:var(--text-3);border-width:2px;padding:11px 13px;background:var(--accent-soft)}
+.chip[aria-checked="true"]{border-color:var(--accent);border-width:2px;padding:11px 13px;background:var(--accent-soft)}
 .chip[aria-checked="true"]::after{
   content:"✓";position:absolute;top:10px;right:12px;font:600 12px var(--f-ui);
-  width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--text);color:var(--bg);
+  width:18px;height:18px;border-radius:0;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);
 }
 .chip-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-right:22px}
 .chip-label{font:500 11px var(--f-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--text-2)}
