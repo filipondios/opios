@@ -143,6 +143,7 @@ describe("contratos de la UI", () => {
 
     test("el error 409 de modo directo no se duplica en el indicador de estado", () => {
         const biblioteca = readFileSync(join(DIR, "biblioteca.js"), "utf8");
-        expect(biblioteca).toContain('setStatus("warn", e?.status === 409 ? "" : msgError(e))');
+        expect(biblioteca).toContain('setStatus("warn", modoDirecto ? "" : msgError(e))');
+        expect(biblioteca).toContain('src: "/robot.png"');
     });
 });

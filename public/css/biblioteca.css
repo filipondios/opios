@@ -97,6 +97,24 @@
   margin-top: var(--sp-3);
 }
 
+.error-biblioteca-bloque {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.error-biblioteca-bloque .error-biblioteca {
+  margin-top: 0;
+  max-width: 60ch;
+}
+
+.error-icono {
+  width: min(140px, 100%);
+  height: auto;
+  display: block;
+}
+
 .toolbar-biblioteca {
   display: flex;
   flex-wrap: wrap;
