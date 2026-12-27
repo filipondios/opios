@@ -1,10 +1,8 @@
 /* Aviso de versión (7.5/7.8): solo en la app nativa de Android, consulta la última release de
-   GitHub una vez al día, compara con la versión nativa y muestra las notas. Sin red, sin
-   versión o sin release nueva: no hace nada. */
+   GitHub al iniciar la app (una vez por arranque), compara con la versión nativa y muestra
+   las notas. Sin red, sin versión o sin release nueva: no hace nada. */
 import { h, leerJsonExterna, msgError } from "./comun.js";
-
 const URL_RELEASES = "https://api.github.com/repos/filipondios/opios/releases/latest";
-const CLAVE_DIA = "opios.aviso-version";
 
 /** ¿Es mayor la versión de la release que la instalada? (`v1.2.3` vs `1.2.3`). */
 export const esMayor = (tag, actual) => {
@@ -23,13 +21,12 @@ export const esMayor = (tag, actual) => {
 (async () => {
     const plugins = globalThis.Capacitor?.Plugins;
     if (!plugins?.App?.getInfo) return; // solo Android nativo; nunca en el navegador de PC
+    /* document.write reejecuta este módulo en cada ruta: consultar solo una vez por arranque. */
+    if (globalThis.__opiosAvisoComprobado) return;
+    globalThis.__opiosAvisoComprobado = true;
     const version = (await plugins.App.getInfo()).version;
     if (!version) return;
     try {
-        const hoy = new Date().toISOString().slice(0, 10);
-        if (localStorage.getItem(CLAVE_DIA) === hoy) return;
-        localStorage.setItem(CLAVE_DIA, hoy); // un intento por día, también si falla
-
         const release = await leerJsonExterna(URL_RELEASES);
         const apk = release.assets?.find((a) => a.name?.endsWith(".apk"));
         if (!release.tag_name || !apk || !esMayor(release.tag_name, version)) return;

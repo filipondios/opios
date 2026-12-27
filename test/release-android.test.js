@@ -50,7 +50,8 @@ describe("release de Android (7.1–7.3)", () => {
         const aviso = leer("public/js/actualizaciones.js");
         expect(aviso).toContain("releases/latest");
         expect(aviso).toContain("getInfo()");
-        expect(aviso).toContain("CLAVE_DIA");
+        expect(aviso).toContain("__opiosAvisoComprobado");
+        expect(aviso).not.toContain("localStorage");
         expect(aviso).toContain("orígenes desconocidos");
         expect(aviso).toContain("if (!plugins?.App?.getInfo) return;");
         expect(aviso).not.toContain("__opiosVersion");
