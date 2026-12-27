@@ -1,5 +1,11 @@
 # Notas de versión
 
+## v1.0.4 — 2026-12-27
+
+- Bordes rectangulares en toda la interfaz (tarjetas, botones, controles, gráficos y barras).
+- El tick de los temas seleccionados y su borde usan el color de acento de marca.
+- Se quita el texto «Las respuestas no se corrigen hasta el final.» de la pantalla de configuración del simulacro.
+
 ## v1.0.3 — 2026-12-27
 
 - El aviso de versión nueva solo se muestra en la app nativa de Android; en el navegador de PC ya no aparece.
