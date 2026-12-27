@@ -1,5 +1,12 @@
 # Notas de versión
 
+## v1.0.5 — 2026-12-27
+
+- Iconos SVG en el menú de secciones y en los botones principales de Test, Simulacro y Temario.
+- Ancho único de 900px para todas las páginas, con la cabecera alineada y la tarjeta de pregunta a todo el ancho; el título del tema se corta con puntos suspensivos si no cabe.
+- Botón principal de Test renombrado a «Empezar: estudio diario»; textos de perfil de Simulacro y «Hacer simulacro» en Estadísticas; retirados los botones «Todos los temas» y «Ningún tema» del simulacro.
+- Colores de acento en la opción seleccionada del test, en los checks de temas del simulacro y su tick oscuro; el error de biblioteca en modo directo ya no se duplica en el indicador de estado.
+
 ## v1.0.4 — 2026-12-27
 
 - Bordes rectangulares en toda la interfaz (tarjetas, botones, controles, gráficos y barras).
