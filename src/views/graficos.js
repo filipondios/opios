@@ -41,7 +41,7 @@ export function columnas({ datos = [], titulo = "Columnas", descripcion = "", id
         const y = base - h;
         const clase = d.hoy ? "col-hoy" : "col";
         return html`<g class="${clase}">
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="col-barra"></rect>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" class="col-barra"></rect>
       <text x="${x + w / 2}" y="${base + 15}" text-anchor="middle" class="col-etiqueta">${d.etiqueta ?? ""}</text>
       <text x="${x + w / 2}" y="${Math.max(12, y - 5)}" text-anchor="middle" class="col-valor">${valor}</text>
     </g>`;
@@ -79,7 +79,7 @@ export function mapaCalor({ datos = [], hoy, semanas = 12, titulo = "Actividad",
         const nivel = c.valor ? Math.max(0.18, c.valor / max) : 0;
         const x = 4 + c.col * (lado + hueco);
         const y = 4 + c.fila * (lado + hueco);
-        return html`<rect x="${x}" y="${y}" width="${lado}" height="${lado}" rx="2.5" class="calor-celda" data-n="${c.valor}" opacity="${nivel || 0.06}"><title>${c.fecha}: ${c.valor}</title></rect>`;
+        return html`<rect x="${x}" y="${y}" width="${lado}" height="${lado}" class="calor-celda" data-n="${c.valor}" opacity="${nivel || 0.06}"><title>${c.fecha}: ${c.valor}</title></rect>`;
     });
     return html`<figure class="grafico"><svg viewBox="0 0 ${ancho} ${alto}" role="img" aria-labelledby="${id}-t ${id}-d" preserveAspectRatio="xMidYMid meet">
     <title id="${id}-t">${titulo}</title><desc id="${id}-d">${descripcion || `${total} respuestas en las últimas ${dias} días`}</desc>

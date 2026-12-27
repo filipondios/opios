@@ -79,7 +79,7 @@ details.bloque > summary:hover{background:var(--hover)}
 .opt:hover{border-color:var(--control)}
 .otext{flex:1;min-width:0;overflow-wrap:break-word;padding-top:2px}
 .bubble{
-  flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--control);
+  flex:none;width:30px;height:30px;border-radius:0;border:1.5px solid var(--control);
   display:grid;place-items:center;font:600 13px var(--f-ui);color:var(--text-2);
 }
 .mark{flex:none;width:22px;height:22px;margin-top:4px;color:var(--text-2)}
@@ -102,7 +102,7 @@ details.bloque > summary:hover{background:var(--hover)}
 .q-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;justify-content:space-between}
 .keys-help{position:relative;margin-left:auto}
 .keys-help > summary{
-  cursor:pointer;list-style:none;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;
+  cursor:pointer;list-style:none;width:32px;height:32px;border:1px solid var(--line);border-radius:0;
   display:grid;place-items:center;font:600 14px var(--f-ui);color:var(--text-2);background:var(--surface);
 }
 .keys-help > summary::-webkit-details-marker{display:none}

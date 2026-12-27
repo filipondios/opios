@@ -90,7 +90,6 @@ export function paginaSimulacro({ temario, estadisticas = [] }) {
 
     <div class="row">
       <button class="btn primary" type="button" id="btn-empezar">Empezar simulacro</button>
-      <span class="hint">Las respuestas no se corrigen hasta el final.</span>
     </div>`
             : html`
     <section class="stack">
