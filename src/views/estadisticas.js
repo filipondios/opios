@@ -209,7 +209,7 @@ export function paginaEstadisticas({
         <h1>Estadísticas</h1>
         <p class="lede">Dónde estás fuerte, qué te cuesta y cuánto trabajo tienes por delante. Los datos salen de tus respuestas y de tus simulacros.</p>
       </div>
-      <div class="row"><a class="btn primary" href="/">Hacer test</a><a class="btn" href="/simulacro">Simulacro</a></div>
+      <div class="row"><a class="btn primary" href="/">Hacer test</a><a class="btn" href="/simulacro">Hacer simulacro</a></div>
     </div>
 
     ${aviso ? html`<div class="note">${aviso}</div>` : ""}
@@ -289,7 +289,6 @@ export function paginaEstadisticas({
         titulo: "Estadísticas",
         actual: "estadisticas",
         estado: "Guardado en la base de datos",
-        ancho: true,
         css: ["estadisticas.css"],
         cuerpo,
     });

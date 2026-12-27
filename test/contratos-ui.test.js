@@ -140,4 +140,9 @@ describe("contratos de la UI", () => {
         const tema = readFileSync(join(DIR, "tema.js"), "utf8");
         expect(tema).toContain('"opios.tema"'); // ajuste visual: global
     });
+
+    test("el error 409 de modo directo no se duplica en el indicador de estado", () => {
+        const biblioteca = readFileSync(join(DIR, "biblioteca.js"), "utf8");
+        expect(biblioteca).toContain('setStatus("warn", e?.status === 409 ? "" : msgError(e))');
+    });
 });
