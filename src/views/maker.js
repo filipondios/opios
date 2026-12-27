@@ -126,7 +126,6 @@ export function paginaMaker({ temario }) {
         titulo: "Creador de preguntas",
         actual: "maker",
         estado: "Guardado en la base de datos",
-        ancho: true,
         css: ["maker.css"],
         js: ["maker.js"],
         cuerpo,

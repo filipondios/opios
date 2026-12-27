@@ -703,7 +703,8 @@ import { h, iniciarOperacion, msgError, senalOperacion, simulacroEnCurso } from 
             setStatus("ok", lista.length ? `Bancos: ${lista.length}` : "Biblioteca vacía");
         } catch (e) {
             caja.replaceChildren(h("p", { class: "error-biblioteca", text: msgError(e) }));
-            setStatus("warn", msgError(e));
+            /* En modo directo el error ya está en la página: no repetirlo en el estado. */
+            setStatus("warn", e?.status === 409 ? "" : msgError(e));
         }
     }
 

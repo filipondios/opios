@@ -1,4 +1,5 @@
 import { html } from "./html.js";
+import { icono } from "./iconos.js";
 import { layout } from "./layout.js";
 import { MAX_BLOQUE, MAX_TEMA_NOMBRE } from "../config.js";
 
@@ -13,7 +14,7 @@ export function paginaTemario() {
         <h1>Temario</h1>
         <p class="lede">Agrupa los temas en bloques y numéralos dentro de cada bloque. El número que aparece aquí es el que se muestra en el test y en el creador.</p>
       </div>
-      <button class="btn primary" type="button" id="btn-nuevo-bloque">Nuevo bloque</button>
+      <button class="btn primary" type="button" id="btn-nuevo-bloque">${icono("mas")}Nuevo bloque</button>
     </div>
 
     <p class="empty" id="vacio" hidden>Todavía no hay bloques. Si tienes un banco de preguntas, apunta <code>OPIOS_PREGUNTAS</code> a su carpeta y ejecuta <code>bun run seed</code>; si no, crea el primer bloque aquí.</p>

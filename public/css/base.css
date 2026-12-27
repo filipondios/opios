@@ -64,8 +64,7 @@ body{
   padding-block:max(var(--sp-4),env(safe-area-inset-top,0px))
     calc(var(--sp-6) + var(--sp-4) + env(safe-area-inset-bottom,0px) + var(--teclado,0px));
 }
-.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:var(--sp-5);min-width:0}
-.wrap.wide{max-width:1120px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:var(--sp-5);min-width:0}
 :focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:var(--r-control)}
 
 h1{font:500 clamp(28px,5vw,38px)/1.15 var(--f-read);margin:0;text-wrap:balance}
@@ -98,6 +97,7 @@ a{color:inherit}
 .top-nav::-webkit-scrollbar{display:none}
 .top-nav a{
   position:relative;flex:0 0 auto;white-space:nowrap;font:500 13px var(--f-ui);color:var(--text-2);text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;
   padding:7px 10px;border-radius:var(--r-control);transition:color var(--dur-fast),background var(--dur-fast);
 }
 .top-nav a:hover{color:var(--text);background:var(--hover)}
@@ -108,7 +108,9 @@ a{color:inherit}
 .theme{
   width:36px;height:36px;justify-content:center;padding:0;
 }
-.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme svg,.top-nav a svg,.btn svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme svg{width:18px;height:18px}
+.top-nav a svg,.btn svg{width:16px;height:16px;flex:none}
 html[data-theme="dark"] #tema-icono-luna{display:none}
 html:not([data-theme="dark"]) #tema-icono-sol{display:none}
 #tema-texto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -258,14 +260,11 @@ kbd{font:500 11px var(--f-mono);padding:1px 6px;border:1px solid currentColor;bo
     gap:0;background:var(--surface);border-top:1px solid var(--line);
     padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));
   }
-  .top-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 0 auto;padding:8px 4px;font-size:11px;border-radius:var(--r-control)}
+  .top-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1 0 auto;padding:8px 4px;font-size:11px;border-radius:var(--r-control)}
+  .top-nav a svg{width:18px;height:18px}
   .top-nav a[aria-current="page"]{background:var(--accent-soft)}
   .top-nav a[aria-current="page"]::after{left:30%;right:30%;bottom:3px}
   .status-text{max-width:14ch}
-}
-/* Tablet: aprovecha el ancho disponible sin estirar el texto de lectura. */
-@media (min-width:600px) and (max-width:1024px){
-  .wrap{max-width:min(100%,900px)}
 }
 /* Pantallas táctiles: objetivos >=44px. El hover es solo decorativo; el foco ya tiene
    contorno en :focus-visible, así que ninguna acción depende de pasar el dedo por encima. */

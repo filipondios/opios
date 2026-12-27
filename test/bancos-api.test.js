@@ -140,7 +140,7 @@ describe("biblioteca: modo directo (sin gestor)", () => {
     test("la página /biblioteca existe y el menú lleva «Bancos»", async () => {
         const html = await (await app(new Request("http://localhost/biblioteca"))).text();
         expect(html).toContain('id="biblioteca-caja"');
-        expect(html).toContain('href="/biblioteca" aria-current="page">Bancos</a>');
+        expect(html).toMatch(/<a href="\/biblioteca" aria-current="page"><svg [\s\S]*?Bancos<\/a>/);
         expect(html).toContain("/js/biblioteca.js");
         expect(html).toContain("/css/biblioteca.css");
         /* Modo directo: sin nombre de banco inyectado, el enlace de cabecera sigue oculto. */

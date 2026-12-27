@@ -1,4 +1,5 @@
 import { html, raw } from "./html.js";
+import { icono } from "./iconos.js";
 import { layout } from "./layout.js";
 
 /** Una ficha por tema, con barra de progreso. Los data-* los usa el cliente para el resumen. */
@@ -116,8 +117,8 @@ function tarjetaHoy({ vacio, carga, examen, android }) {
       ${aviso}
       <p class="cupo" id="cupo">${textoCarga(carga)}</p>
       <div class="hoy-accion">
-        <button class="btn primary" type="button" id="btn-start">Empezar · estudio diario <kbd>Enter</kbd></button>
-        <button class="btn" type="button" id="btn-start-free">Práctica libre</button>
+        <button class="btn primary" type="button" id="btn-start">${icono("calendario")}Empezar: estudio diario</button>
+        <button class="btn" type="button" id="btn-start-free">${icono("infinito")}Práctica libre</button>
         <span class="hint" id="sum"></span>
       </div>
       <p class="hint modo-ayuda">El estudio diario respeta los repasos y el cupo de preguntas nuevas. La práctica libre recorre todas las preguntas sin límite y no modifica el progreso de repaso.</p>

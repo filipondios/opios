@@ -1,13 +1,15 @@
 import { html } from "./html.js";
+import { icono } from "./iconos.js";
 
-/** Menú único de la aplicación. `actual` marca la página activa con aria-current. */
+/** Menú único de la aplicación. `actual` marca la página activa con aria-current.
+    Cada entrada lleva un SVG decorativo que hereda el color del enlace. */
 const PAGINAS = [
-    { id: "test", href: "/", texto: "Test" },
-    { id: "simulacro", href: "/simulacro", texto: "Simulacro" },
-    { id: "estadisticas", href: "/estadisticas", texto: "Estadísticas" },
-    { id: "maker", href: "/maker", texto: "Maker" },
-    { id: "temario", href: "/temario", texto: "Temario" },
-    { id: "biblioteca", href: "/biblioteca", texto: "Bancos" },
+    { id: "test", href: "/", texto: "Test", icono: "lista" },
+    { id: "simulacro", href: "/simulacro", texto: "Simulacro", icono: "cronometro" },
+    { id: "estadisticas", href: "/estadisticas", texto: "Estadísticas", icono: "barras" },
+    { id: "maker", href: "/maker", texto: "Maker", icono: "lapiz" },
+    { id: "temario", href: "/temario", texto: "Temario", icono: "libro" },
+    { id: "biblioteca", href: "/biblioteca", texto: "Bancos", icono: "caja" },
 ];
 
 /**
@@ -15,7 +17,7 @@ const PAGINAS = [
  * `actual` es el id de la página en el menú (test, simulacro, estadisticas, maker, temario).
  * Los scripts indicados en `js` se cargan como módulos ESM.
  */
-export function layout({ titulo, actual = null, estado, estadoTipo = "ok", ancho = false, css = [], js = [], cuerpo }) {
+export function layout({ titulo, actual = null, estado, estadoTipo = "ok", css = [], js = [], cuerpo }) {
     return html`<!doctype html>
 <html lang="es">
 <head>
@@ -29,12 +31,15 @@ ${css.map((c) => html`<link rel="stylesheet" href="/css/${c}">`)}
 <script>try{var t=localStorage.getItem("opios.tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<div class="wrap${ancho ? " wide" : ""}">
+<div class="wrap">
   <header class="top">
     <a class="brand" href="/">Opios</a>
     <a class="banco-actual" href="/biblioteca" id="banco-actual" hidden></a>
     <nav class="top-nav" aria-label="Principal">
-      ${PAGINAS.map((p) => html`<a href="${p.href}"${p.id === actual ? html` aria-current="page"` : ""}>${p.texto}</a>`)}
+      ${PAGINAS.map(
+          (p) =>
+              html`<a href="${p.href}"${p.id === actual ? html` aria-current="page"` : ""}>${icono(p.icono)}${p.texto}</a>`,
+      )}
     </nav>
     <div class="top-right">
       <button class="btn small theme" type="button" id="btn-tema" aria-label="Cambiar a tema oscuro" aria-pressed="false" title="Cambiar tema claro/oscuro">

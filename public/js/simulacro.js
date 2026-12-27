@@ -179,18 +179,6 @@ import { etiquetaTema } from "./etiquetas.js";
             actualizarResumen();
         });
     }
-    $("#btn-todos")?.addEventListener("click", () => {
-        checks().forEach((c) => {
-            c.checked = true;
-        });
-        actualizarResumen();
-    });
-    $("#btn-ninguno")?.addEventListener("click", () => {
-        checks().forEach((c) => {
-            c.checked = false;
-        });
-        actualizarResumen();
-    });
     $("#cfg-n")?.addEventListener("input", actualizarResumen);
 
     /* Perfiles de preparación: los mismos valores por defecto, un simulacro corto o los temas más flojos. */

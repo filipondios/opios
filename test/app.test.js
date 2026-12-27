@@ -467,6 +467,7 @@ describe("páginas y estáticos", () => {
         const t = await (await pet("/temario")).text();
         expect(t).toContain("/js/temario.js");
         expect(t).toContain("Nuevo bloque");
+        expect(t).toContain('id="btn-nuevo-bloque"><svg aria-hidden="true"');
         expect((await pet("/fragmentos/temas")).status).toBe(200);
     });
     test("las plantillas escapan HTML", async () => {
@@ -519,7 +520,8 @@ describe("interfaz, accesibilidad y tema", () => {
             expect(r.status).toBe(200);
             const html = await r.text();
             expect(html).toContain('aria-label="Principal"');
-            expect(html).toContain(`<a href="${ruta}" aria-current="page">${texto}</a>`);
+            expect(html).toMatch(new RegExp(`<a href="${ruta}" aria-current="page"><svg [\\s\\S]*?${texto}</a>`));
+            expect((html.match(/<nav class="top-nav"[\s\S]*?<\/nav>/)?.[0].match(/<svg /g) ?? []).length).toBe(6);
             for (const href of ["/", "/simulacro", "/estadisticas", "/maker", "/temario"]) {
                 expect(html).toContain(`href="${href}"`);
             }
@@ -773,7 +775,8 @@ describe("estadísticas y simulacros", () => {
 
     test("/simulacro ofrece la configuración del examen", async () => {
         const html = await (await pet("/simulacro")).text();
-        expect(html).toContain('id="btn-empezar"');
+        expect(html).toContain('id="btn-empezar"><svg aria-hidden="true"');
+        expect(html).toContain('href="/"><svg aria-hidden="true"');
         expect(html).toContain('id="cfg-pen"');
         expect(html).toContain("/js/simulacro.js");
     });
@@ -1399,7 +1402,9 @@ describe("rediseño de la interfaz (Fase 1)", () => {
         expect(html).toContain('id="btn-start"');
         expect(html).toContain('id="btn-start-free"');
         expect(html).toContain("Práctica libre");
-        expect(html).toContain("Empezar");
+        expect(html).toContain("Empezar: estudio diario");
+        expect(html).toContain('id="btn-start"><svg aria-hidden="true"');
+        expect(html).toContain('id="btn-start-free"><svg aria-hidden="true"');
         const cupo = html.match(/data-cupo-nuevas="(\d+)"/);
         expect(cupo).not.toBeNull();
         expect(Number(cupo[1])).toBeLessThanOrEqual(CUPO_NUEVAS);
@@ -1458,7 +1463,7 @@ describe("rediseño de la interfaz (Fase 1)", () => {
         await importarDirectorio(repo, DIR_FIXTURE);
         const html = await (await pet("/simulacro")).text();
         for (const id of ["btn-perfil-examen", "btn-perfil-rapido", "btn-perfil-debiles"]) {
-            expect(html).toContain(`id="${id}"`);
+            expect(html).toContain(`id="${id}"><svg aria-hidden="true"`);
         }
         expect(html).toContain('data-precision="');
         expect(html).toContain('id="res-anillo"');

@@ -1,4 +1,5 @@
 import { html } from "./html.js";
+import { icono } from "./iconos.js";
 import { layout } from "./layout.js";
 import { etiquetaTema } from "../etiquetas.js";
 
@@ -41,7 +42,7 @@ export function paginaSimulacro({ temario, estadisticas = [] }) {
         <h1>Simulacro</h1>
         <p class="lede">Como el examen: preguntas mezcladas, tiempo límite y corrección al final. Sirve para medir tu ritmo y tus puntos débiles, no para memorizar.</p>
       </div>
-      <a class="btn" href="/">Volver al test</a>
+      <a class="btn" href="/">${icono("volver")}Volver al test</a>
     </div>
 
     <section id="reanudar" class="card stack" hidden>
@@ -57,21 +58,16 @@ export function paginaSimulacro({ temario, estadisticas = [] }) {
         hayTemas
             ? html`
     <section class="card stack">
-      <div class="row">
-        <h2>Temas</h2>
-        <span class="spacer"></span>
-        <button class="btn small" type="button" id="btn-todos">Todos</button>
-        <button class="btn small" type="button" id="btn-ninguno">Ninguno</button>
-      </div>
+      <h2>Temas</h2>
       <div id="temas" class="temas-sel">${selectorTemas(temario, estadisticas)}</div>
     </section>
 
     <section class="card stack">
       <h2>Condiciones</h2>
       <div class="perfiles" role="group" aria-label="Perfiles de simulacro">
-        <button class="btn small" type="button" id="btn-perfil-examen">Examen</button>
-        <button class="btn small" type="button" id="btn-perfil-rapido">Rápido (20)</button>
-        <button class="btn small" type="button" id="btn-perfil-debiles">Temas débiles</button>
+        <button class="btn small" type="button" id="btn-perfil-examen">${icono("examen")}Examen</button>
+        <button class="btn small" type="button" id="btn-perfil-rapido">${icono("rapido")}Rápido (20)</button>
+        <button class="btn small" type="button" id="btn-perfil-debiles">${icono("objetivo")}Temas débiles</button>
       </div>
       <div class="exam-config">
         <label class="field"><span>Preguntas</span><input id="cfg-n" type="number" min="5" max="200" value="50" inputmode="numeric"></label>
@@ -89,7 +85,7 @@ export function paginaSimulacro({ temario, estadisticas = [] }) {
     </section>
 
     <div class="row">
-      <button class="btn primary" type="button" id="btn-empezar">Empezar simulacro</button>
+      <button class="btn primary" type="button" id="btn-empezar">${icono("play")}Empezar simulacro</button>
     </div>`
             : html`
     <section class="stack">
@@ -143,7 +139,7 @@ export function paginaSimulacro({ temario, estadisticas = [] }) {
         <h1>Resultado del simulacro</h1>
         <p class="lede" id="res-sub"></p>
       </div>
-      <a class="btn" href="/">Volver al test</a>
+      <a class="btn" href="/">${icono("volver")}Volver al test</a>
     </div>
 
     <section id="res-cabecera" class="resultado-cabecera" aria-label="Nota del simulacro">
