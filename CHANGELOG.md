@@ -1,5 +1,9 @@
 # Notas de versión
 
+## v1.0.6 — 2026-12-28
+
+- La app Android comprueba si hay una versión nueva una vez por arranque (sin límite diario ni claves en `localStorage`), de modo que las releases del mismo día se detectan al reabrir la app.
+
 ## v1.0.5 — 2026-12-27
 
 - Iconos SVG en el menú de secciones y en los botones principales de Test, Simulacro y Temario.
