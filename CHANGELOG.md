@@ -1,5 +1,10 @@
 # Notas de versión
 
+## v1.0.3 — 2026-12-27
+
+- El aviso de versión nueva solo se muestra en la app nativa de Android; en el navegador de PC ya no aparece.
+- Al navegar con teclado o toque por las opciones de una pregunta, la opción seleccionada se desplaza para no quedar tapada por la barra inferior en móvil.
+
 ## v1.0.0 — 2026-11-09
 
 Primera versión estable de `opios`.

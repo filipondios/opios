@@ -1,5 +1,5 @@
-/* Aviso de versión (7.5/7.8): consulta la última release de GitHub una vez al día, compara con
-   la versión de la app (nativa en Android, inyectada en PC) y muestra las notas. Sin red, sin
+/* Aviso de versión (7.5/7.8): solo en la app nativa de Android, consulta la última release de
+   GitHub una vez al día, compara con la versión nativa y muestra las notas. Sin red, sin
    versión o sin release nueva: no hace nada. */
 import { h, leerJsonExterna, msgError } from "./comun.js";
 
@@ -22,8 +22,8 @@ export const esMayor = (tag, actual) => {
 
 (async () => {
     const plugins = globalThis.Capacitor?.Plugins;
-    /* Android: versión nativa. PC: la inyecta el servidor si OPIOS_AVISO_VERSION != 0. */
-    const version = plugins?.App?.getInfo ? (await plugins.App.getInfo()).version : globalThis.__opiosVersion;
+    if (!plugins?.App?.getInfo) return; // solo Android nativo; nunca en el navegador de PC
+    const version = (await plugins.App.getInfo()).version;
     if (!version) return;
     try {
         const hoy = new Date().toISOString().slice(0, 10);

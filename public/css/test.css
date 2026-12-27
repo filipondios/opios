@@ -67,12 +67,13 @@ details.bloque > summary:hover{background:var(--hover)}
 .tag{font:500 11px var(--f-ui);padding:3px 9px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface-2);color:var(--text-2);max-width:100%;overflow-wrap:anywhere}
 .tag[data-kind="Reintento"]{border-color:var(--bad);color:var(--bad)}
 .tag[data-kind="Repaso"]{border-color:var(--text);color:var(--text)}
-.qtext{font:500 clamp(24px,4.2vw,32px)/1.35 var(--f-read);max-width:58ch;overflow-wrap:break-word;margin:14px 0 0}
+.qtext{font:500 clamp(19px,3vw,24px)/1.35 var(--f-read);max-width:58ch;overflow-wrap:break-word;margin:10px 0 0}
 .opts{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-5)}
 .opt{
   display:flex;gap:14px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);
   border-radius:var(--r-control);background:var(--surface);cursor:pointer;position:relative;
   font:400 clamp(16px,2.6vw,18px)/1.45 var(--f-read);
+  scroll-margin-block:8px;
 }
 .opt input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .opt:hover{border-color:var(--control)}
@@ -121,4 +122,8 @@ details.bloque > summary:hover{background:var(--hover)}
   .hoy-metricas{grid-template-columns:1fr}
   .opt{padding:11px 12px;gap:12px}
   .qcard{padding:18px 16px}
+}
+/* La barra de navegación inferior (base.css, <=700px) no debe tapar la opción al desplazarse a ella. */
+@media (max-width:700px){
+  .opt{scroll-margin-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 }

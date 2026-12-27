@@ -493,8 +493,11 @@ import { etiquetaTema } from "./etiquetas.js";
     function opciones() {
         return [...document.querySelectorAll("#q-opts .opt")];
     }
-    function enfocarOpcion(k) {
-        opciones()[k]?.querySelector("input")?.focus({ preventScroll: true });
+    function enfocarOpcion(k, ver = false) {
+        const opt = opciones()[k];
+        if (!opt) return;
+        opt.querySelector("input")?.focus({ preventScroll: true });
+        if (ver) opt.scrollIntoView({ block: "nearest" });
     }
     function pintarAyudaTeclas(n) {
         const el = $("#keys-opts");
@@ -536,12 +539,12 @@ import { etiquetaTema } from "./etiquetas.js";
         const n = cur.orden.length;
         cur.sel = (cur.sel + d + n) % n;
         pintarSeleccion();
-        enfocarOpcion(cur.sel);
+        enfocarOpcion(cur.sel, true);
     }
     function seleccionar(k) {
         cur.sel = k;
         pintarSeleccion();
-        enfocarOpcion(k);
+        enfocarOpcion(k, true);
     }
 
     /* Con puntero, el primer clic selecciona (o confirma si ya estaba marcada) y con «primer toque» confirma siempre.
