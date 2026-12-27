@@ -1,5 +1,9 @@
 # Notas de versión
 
+## v1.0.7 — 2026-12-28
+
+- La página Bancos muestra la imagen `robot.png` junto al error cuando la biblioteca no está disponible en modo directo.
+
 ## v1.0.6 — 2026-12-28
 
 - La app Android comprueba si hay una versión nueva una vez por arranque (sin límite diario ni claves en `localStorage`), de modo que las releases del mismo día se detectan al reabrir la app.
