@@ -2,7 +2,7 @@
 
 ## v1.0.7 — 2026-12-28
 
-- La página Bancos muestra la imagen `robot.png` junto al error cuando la biblioteca no está disponible en modo directo.
+- La página Bancos muestra el icono del robot (`robot-light.png` / `robot-dark.png` según el tema) bajo el error cuando la biblioteca no está disponible en modo directo.
 
 ## v1.0.6 — 2026-12-28
 

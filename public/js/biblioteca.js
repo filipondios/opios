@@ -709,8 +709,9 @@ import { h, iniciarOperacion, msgError, senalOperacion, simulacroEnCurso } from 
                     ? h(
                           "div",
                           { class: "error-biblioteca-bloque" },
-                          h("img", { src: "/robot.png", alt: "", class: "error-icono" }),
                           mensaje,
+                          h("img", { src: "/robot-light.png", alt: "", class: "error-icono error-icono-light" }),
+                          h("img", { src: "/robot-dark.png", alt: "", class: "error-icono error-icono-dark" }),
                       )
                     : mensaje,
             );
