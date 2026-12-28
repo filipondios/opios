@@ -97,6 +97,35 @@
   margin-top: var(--sp-3);
 }
 
+.error-biblioteca-bloque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  text-align: center;
+  padding: var(--sp-5) 0;
+}
+
+.error-biblioteca-bloque .error-biblioteca {
+  margin-top: 0;
+  max-width: 60ch;
+  text-align: center;
+}
+
+.error-icono {
+  width: min(200px, 100%);
+  height: auto;
+  display: block;
+}
+
+.error-icono-dark { display: none; }
+:root[data-theme="dark"] .error-icono-light { display: none; }
+:root[data-theme="dark"] .error-icono-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .error-icono-light { display: none; }
+  :root:not([data-theme="light"]) .error-icono-dark { display: block; }
+}
+
 .toolbar-biblioteca {
   display: flex;
   flex-wrap: wrap;

@@ -702,9 +702,21 @@ import { h, iniciarOperacion, msgError, senalOperacion, simulacroEnCurso } from 
             );
             setStatus("ok", lista.length ? `Bancos: ${lista.length}` : "Biblioteca vacía");
         } catch (e) {
-            caja.replaceChildren(h("p", { class: "error-biblioteca", text: msgError(e) }));
+            const mensaje = h("p", { class: "error-biblioteca", text: msgError(e) });
+            const modoDirecto = e?.status === 409;
+            caja.replaceChildren(
+                modoDirecto
+                    ? h(
+                          "div",
+                          { class: "error-biblioteca-bloque" },
+                          mensaje,
+                          h("img", { src: "/robot-light.png", alt: "", class: "error-icono error-icono-light" }),
+                          h("img", { src: "/robot-dark.png", alt: "", class: "error-icono error-icono-dark" }),
+                      )
+                    : mensaje,
+            );
             /* En modo directo el error ya está en la página: no repetirlo en el estado. */
-            setStatus("warn", e?.status === 409 ? "" : msgError(e));
+            setStatus("warn", modoDirecto ? "" : msgError(e));
         }
     }
 
